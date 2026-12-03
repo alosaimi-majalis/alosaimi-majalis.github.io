@@ -132,6 +132,9 @@ dialog .err{color:#c0392b;font-size:14px;min-height:1.4em;margin:6px 0 0}
 .bkh h2{margin:0}
 @media(max-width:600px){.bkh{grid-template-columns:1fr}.bkh img{width:100%}}
 #bkaud ol{list-style:none;margin:0;padding:0 8px 10px;max-height:420px;overflow:auto}
+.vc{flex-basis:100%;text-align:center;font-size:15px;padding:10px 14px;margin-bottom:6px;border-radius:14px;border:1px solid var(--gold);background:var(--card);color:var(--ink)}
+.vc b{color:var(--gold);font-size:17px}
+.vc small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -206,6 +209,7 @@ dialog .err{color:#c0392b;font-size:14px;min-height:1.4em;margin:6px 0 0}
 
 <footer>
  <div class="wrap">
+  <div class="vc" id="vc" hidden>👥 زوار الموقع: <b id="vcu">…</b> زائرًا · <b id="vcv">…</b> زيارة<small>منذ تفعيل العدّاد في ٣ ديسمبر ٢٠٢٦م</small></div>
   <span>جمعٌ لقوائم يوتيوب المنشورة؛ والمادة لأصحابها.</span>
   <a href="https://www.youtube.com/@alosyme" target="_blank" rel="noopener">قناة الدروس</a>
     <a href="https://sites.google.com/view/al-osaimi/" target="_blank" rel="noopener">مكتبة الشيخ</a>
@@ -500,6 +504,11 @@ $('#imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text
 
 if(location.hash==='#play')history.replaceState(null,'',location.pathname);
 renderAll();
+(async()=>{const NS='https://abacus.jasoncameron.dev/',K='alosaimi-majalis';const g=async(m,k)=>{try{const r=await fetch(NS+m+'/'+K+'/'+k);return r.ok?(await r.json()).value:null}catch(e){return null}};
+ let newU=false,newV=false;try{newU=!localStorage.getItem('osm:vu');newV=!sessionStorage.getItem('osm:vs')}catch(e){}
+ const u=await g(newU?'hit':'get','visitors'),v=await g(newV?'hit':'get','visits');
+ try{if(u!=null)localStorage.setItem('osm:vu','1');if(v!=null)sessionStorage.setItem('osm:vs','1')}catch(e){}
+ if(u==null&&v==null)return;$('#vcu').textContent=ar(u||0);$('#vcv').textContent=ar(v||0);$('#vc').hidden=false})();
 }
 </script>
 </body>
